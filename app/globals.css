@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark text-gray-100 font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    @apply border-dark-border;
+  }
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded uppercase tracking-wider;
+  }
+
+  .badge-red {
+    @apply badge bg-primary text-white;
+  }
+
+  .badge-yellow {
+    @apply badge bg-accent-yellow text-dark;
+  }
+
+  .badge-gray {
+    @apply badge bg-dark-border text-gray-400;
+  }
+
+  .section-title {
+    @apply font-heading text-xl font-bold text-white uppercase tracking-wider flex items-center gap-2;
+  }
+
+  .section-title::before {
+    content: '';
+    @apply block w-1 h-5 bg-primary rounded-sm;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-dark-card;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  }
+
+  .bg-gradient-dark {
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.95));
+  }
+}
